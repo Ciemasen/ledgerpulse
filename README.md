@@ -117,6 +117,19 @@ LedgerPulse includes an interactive Demo Mode for local evaluation and stakehold
 
 ---
 
+## Zero-Cost Preview Hosting (Cloudflare Pages)
+
+For portfolio previews with zero monthly hosting cost and zero cold starts, the Angular 22 frontend includes a dedicated `preview` build configuration (`npm run build:preview`) that runs an isolated, per-visitor in-memory API interceptor mirroring the `.NET 10` v1 contract (tenant isolation `403`, RBAC, usage metering, webhook idempotency, and audit logs). Standard production builds (`npm run build`) exclude the preview interceptor entirely.
+
+| Cloudflare Pages Setting | Value |
+| :--- | :--- |
+| **Root directory** | `frontend` |
+| **Build command** | `npm run build:preview` |
+| **Build output directory** | `dist/ledgerpulse/browser` |
+| **SPA fallback & headers** | `frontend/public/_redirects` & `frontend/public/_headers` |
+
+---
+
 ## Repository Layout
 
 ```text
