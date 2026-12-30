@@ -6,6 +6,7 @@ import { Auth } from '../core/auth';
 import { TENANT_ROLES, TenantRole } from '../core/models';
 import { Theme } from '../core/theme';
 import { Toast } from '../core/toast';
+import { environment } from '../../environments/environment';
 
 interface NavItem {
   label: string;
@@ -282,7 +283,9 @@ interface NavItem {
                 ></span>
                 <span>
                   @switch (healthState()) {
-                    @case ('ready') { API Ready }
+                    @case ('ready') {
+                      {{ isPreviewMode ? 'Edge Preview' : 'API Ready' }}
+                    }
                     @case ('error') { API Offline }
                     @default { Checking API… }
                   }
@@ -409,6 +412,7 @@ export class Shell implements OnInit {
   private readonly api = inject(Api);
 
   protected readonly roles = TENANT_ROLES;
+  protected readonly isPreviewMode = environment.previewMode;
   protected readonly bannerDismissed = signal(false);
   protected readonly mobileNavOpen = signal(false);
   protected readonly healthState = signal<'checking' | 'ready' | 'error'>('checking');
